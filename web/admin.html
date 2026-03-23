@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Prison Visit Admin Dashboard">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Prison Admin">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>Prison Visit Admin Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- Admin-specific styles -->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+    }
+    
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    
+    .sidebar {
+      width: 250px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+      padding: 20px 0;
+    }
+    
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    
+    .logo {
+      text-align: center;
+      padding: 20px;
+      border-bottom: 1px solid #eee;
+      margin-bottom: 20px;
+    }
+    
+    .logo h2 {
+      margin: 0;
+      color: #333;
+      font-size: 1.5rem;
+    }
+    
+    .nav-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .nav-item {
+      padding: 15px 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+    
+    .nav-item:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-left-color: #667eea;
+    }
+    
+    .nav-item.active {
+      background: rgba(102, 126, 234, 0.15);
+      border-left-color: #667eea;
+      color: #667eea;
+    }
+    
+    .nav-item i {
+      margin-right: 10px;
+      width: 20px;
+    }
+    
+    .content-area {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      min-height: calc(100vh - 40px);
+    }
+    
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .header h1 {
+      margin: 0;
+      color: #333;
+      font-size: 2rem;
+    }
+    
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logout-btn {
+      background: #e74c3c;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    
+    .logout-btn:hover {
+      background: #c0392b;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      border-left: 4px solid #667eea;
+    }
+    
+    .stat-card h3 {
+      margin: 0 0 10px 0;
+      color: #333;
+      font-size: 1.1rem;
+    }
+    
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #667eea;
+      margin: 0;
+    }
+    
+    .report-section {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    
+    .report-section h3 {
+      margin: 0 0 20px 0;
+      color: #333;
+    }
+    
+    .date-range {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    
+    .date-input {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    
+    .generate-btn {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.3s ease;
+    }
+    
+    .generate-btn:hover {
+      background: #5a6fd8;
+    }
+    
+    .table-container {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .table-header {
+      background: #f8f9fa;
+      padding: 15px 20px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .table-header h3 {
+      margin: 0;
+      color: #333;
+    }
+    
+    .table-content {
+      padding: 20px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    .status-badge {
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+    
+    .status-approved {
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    .status-rejected {
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <div class="sidebar">
+      <div class="logo">
+        <h2>🏛️ Prison Admin</h2>
+      </div>
+      <ul class="nav-menu">
+        <li class="nav-item active" onclick="showSection('dashboard')">
+          <i>📊</i> Dashboard
+        </li>
+        <li class="nav-item" onclick="showSection('visitors')">
+          <i>👥</i> Visitors
+        </li>
+        <li class="nav-item" onclick="showSection('staff')">
+          <i>👨‍💼</i> Staff
+        </li>
+        <li class="nav-item" onclick="showSection('inmates')">
+          <i>🔒</i> Inmates
+        </li>
+        <li class="nav-item" onclick="showSection('reports')">
+          <i>📈</i> Reports
+        </li>
+        <li class="nav-item" onclick="showSection('settings')">
+          <i>⚙️</i> Settings
+        </li>
+      </ul>
+    </div>
+    
+    <div class="main-content">
+      <div class="content-area">
+        <div class="header">
+          <h1 id="page-title">Admin Dashboard</h1>
+          <div class="user-info">
+            <span>Welcome, Admin</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+          </div>
+        </div>
+        
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <h3>Total Visitors</h3>
+              <p class="stat-value" id="total-visitors">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Pending Requests</h3>
+              <p class="stat-value" id="pending-requests">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Staff</h3>
+              <p class="stat-value" id="total-staff">0</p>
+            </div>
+            <div class="stat-card">
+              <h3>Total Inmates</h3>
+              <p class="stat-value" id="total-inmates">0</p>
+            </div>
+          </div>
+          
+          <div class="report-section">
+            <h3>Quick Report</h3>
+            <div class="date-range">
+              <input type="date" id="start-date" class="date-input">
+              <span>to</span>
+              <input type="date" id="end-date" class="date-input">
+              <button class="generate-btn" onclick="generateReport()">Generate Report</button>
+            </div>
+            <div id="report-results"></div>
+          </div>
+        </div>
+        
+        <!-- Visitors Section -->
+        <div id="visitors-section" class="section" style="display: none;">
+          <div class="table-container">
+            <div class="table-header">
+              <h3>Visitor Requests</h3>
+            </div>
+            <div class="table-content">
+              <table id="visitors-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Visitor Name</th>
+                    <th>ID Number</th>
+                    <th>Request Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="visitors-tbody">
+                  <!-- Data will be populated here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Staff Section -->
+        <div id="staff-section" class="section" style="display: none;">
+          <div class="table-container">
+            <div class="table-header">
+              <h3>Staff Management</h3>
+            </div>
+            <div class="table-content">
+              <table id="staff-table">
+                <thead>
+                  <tr>
+                    <th>Staff ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-tbody">
+                  <!-- Data will be populated here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Inmates Section -->
+        <div id="inmates-section" class="section" style="display: none;">
+          <div class="table-container">
+            <div class="table-header">
+              <h3>Inmate Management</h3>
+            </div>
+            <div class="table-content">
+              <table id="inmates-table">
+                <thead>
+                  <tr>
+                    <th>Inmate ID</th>
+                    <th>Name</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inmates-tbody">
+                  <!-- Data will be populated here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Reports Section -->
+        <div id="reports-section" class="section" style="display: none;">
+          <div class="report-section">
+            <h3>Detailed Reports</h3>
+            <div class="date-range">
+              <input type="date" id="report-start-date" class="date-input">
+              <span>to</span>
+              <input type="date" id="report-end-date" class="date-input">
+              <button class="generate-btn" onclick="generateDetailedReport()">Generate Detailed Report</button>
+            </div>
+            <div id="detailed-report-results"></div>
+          </div>
+        </div>
+        
+        <!-- Settings Section -->
+        <div id="settings-section" class="section" style="display: none;">
+          <div class="report-section">
+            <h3>System Settings</h3>
+            <p>Admin settings and configuration options will be available here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set default dates
+    const today = new Date();
+    const thirtyDaysAgo = new Date(today.getTime() - (30 * 24 * 60 * 60 * 1000));
+    
+    document.getElementById('start-date').value = thirtyDaysAgo.toISOString().split('T')[0];
+    document.getElementById('end-date').value = today.toISOString().split('T')[0];
+    document.getElementById('report-start-date').value = thirtyDaysAgo.toISOString().split('T')[0];
+    document.getElementById('report-end-date').value = today.toISOString().split('T')[0];
+    
+    // Navigation
+    function showSection(sectionName) {
+      // Hide all sections
+      document.querySelectorAll('.section').forEach(section => {
+        section.style.display = 'none';
+      });
+      
+      // Remove active class from all nav items
+      document.querySelectorAll('.nav-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      // Show selected section
+      document.getElementById(sectionName + '-section').style.display = 'block';
+      
+      // Add active class to clicked nav item
+      event.target.closest('.nav-item').classList.add('active');
+      
+      // Update page title
+      const titles = {
+        'dashboard': 'Admin Dashboard',
+        'visitors': 'Visitor Management',
+        'staff': 'Staff Management',
+        'inmates': 'Inmate Management',
+        'reports': 'Reports & Analytics',
+        'settings': 'System Settings'
+      };
+      document.getElementById('page-title').textContent = titles[sectionName];
+      
+      // Load data for the section
+      loadSectionData(sectionName);
+    }
+    
+    function loadSectionData(sectionName) {
+      switch(sectionName) {
+        case 'dashboard':
+          loadDashboardData();
+          break;
+        case 'visitors':
+          loadVisitorsData();
+          break;
+        case 'staff':
+          loadStaffData();
+          break;
+        case 'inmates':
+          loadInmatesData();
+          break;
+      }
+    }
+    
+    function loadDashboardData() {
+      // Simulate loading dashboard data
+      document.getElementById('total-visitors').textContent = '156';
+      document.getElementById('pending-requests').textContent = '23';
+      document.getElementById('total-staff').textContent = '45';
+      document.getElementById('total-inmates').textContent = '234';
+    }
+    
+    function loadVisitorsData() {
+      // Simulate loading visitors data
+      const tbody = document.getElementById('visitors-tbody');
+      tbody.innerHTML = `
+        <tr>
+          <td>REQ-001</td>
+          <td>John Doe</td>
+          <td>123456789</td>
+          <td>2024-01-15</td>
+          <td><span class="status-badge status-pending">Pending</span></td>
+          <td>
+            <button onclick="approveRequest('REQ-001')" style="background: #28a745; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-right: 5px;">Approve</button>
+            <button onclick="rejectRequest('REQ-001')" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 3px;">Reject</button>
+          </td>
+        </tr>
+        <tr>
+          <td>REQ-002</td>
+          <td>Jane Smith</td>
+          <td>987654321</td>
+          <td>2024-01-14</td>
+          <td><span class="status-badge status-approved">Approved</span></td>
+          <td>-</td>
+        </tr>
+      `;
+    }
+    
+    function loadStaffData() {
+      // Simulate loading staff data
+      const tbody = document.getElementById('staff-tbody');
+      tbody.innerHTML = `
+        <tr>
+          <td>STF-001</td>
+          <td>Mike Johnson</td>
+          <td>mike@prison.gov</td>
+          <td>Guard</td>
+          <td>
+            <button onclick="editStaff('STF-001')" style="background: #007bff; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-right: 5px;">Edit</button>
+            <button onclick="deleteStaff('STF-001')" style="background: #dc3545; color: white; border: none; padding: 5px 10px; border-radius: 3px;">Delete</button>
+          </td>
+        </tr>
+      `;
+    }
+    
+    function loadInmatesData() {
+      // Simulate loading inmates data
+      const tbody = document.getElementById('inmates-tbody');
+      tbody.innerHTML = `
+        <tr>
+          <td>INM-001</td>
+          <td>Robert Wilson</td>
+          <td>Active</td>
+          <td>
+            <button onclick="editInmate('INM-001')" style="background: #007bff; color: white; border: none; padding: 5px 10px; border-radius: 3px; margin-right: 5px;">Edit</button>
+            <button onclick="viewInmate('INM-001')" style="background: #6c757d; color: white; border: none; padding: 5px 10px; border-radius: 3px;">View</button>
+          </td>
+        </tr>
+      `;
+    }
+    
+    function generateReport() {
+      const startDate = document.getElementById('start-date').value;
+      const endDate = document.getElementById('end-date').value;
+      
+      // Simulate report generation
+      document.getElementById('report-results').innerHTML = `
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-top: 15px;">
+          <h4>Report for ${startDate} to ${endDate}</h4>
+          <p><strong>Total Visits:</strong> 45</p>
+          <p><strong>Unique Visitors:</strong> 32</p>
+          <p><strong>Unique Inmates Visited:</strong> 28</p>
+          <p><strong>Average Visit Duration:</strong> 45 minutes</p>
+        </div>
+      `;
+    }
+    
+    function generateDetailedReport() {
+      const startDate = document.getElementById('report-start-date').value;
+      const endDate = document.getElementById('report-end-date').value;
+      
+      // Simulate detailed report generation
+      document.getElementById('detailed-report-results').innerHTML = `
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 5px; margin-top: 15px;">
+          <h4>Detailed Report for ${startDate} to ${endDate}</h4>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px;">
+            <div style="background: white; padding: 15px; border-radius: 5px;">
+              <h5>Visit Statistics</h5>
+              <p>Total Visits: 45</p>
+              <p>Approved: 38</p>
+              <p>Rejected: 7</p>
+            </div>
+            <div style="background: white; padding: 15px; border-radius: 5px;">
+              <h5>Visitor Demographics</h5>
+              <p>New Visitors: 12</p>
+              <p>Returning Visitors: 33</p>
+              <p>Family Members: 40</p>
+            </div>
+            <div style="background: white; padding: 15px; border-radius: 5px;">
+              <h5>Staff Activity</h5>
+              <p>Staff on Duty: 15</p>
+              <p>Security Incidents: 0</p>
+              <p>Average Response Time: 2.3 min</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    
+    function approveRequest(requestId) {
+      alert(`Request ${requestId} approved successfully!`);
+      loadVisitorsData(); // Refresh the table
+    }
+    
+    function rejectRequest(requestId) {
+      alert(`Request ${requestId} rejected successfully!`);
+      loadVisitorsData(); // Refresh the table
+    }
+    
+    function editStaff(staffId) {
+      alert(`Edit staff ${staffId}`);
+    }
+    
+    function deleteStaff(staffId) {
+      if (confirm(`Are you sure you want to delete staff ${staffId}?`)) {
+        alert(`Staff ${staffId} deleted successfully!`);
+        loadStaffData(); // Refresh the table
+      }
+    }
+    
+    function editInmate(inmateId) {
+      alert(`Edit inmate ${inmateId}`);
+    }
+    
+    function viewInmate(inmateId) {
+      alert(`View inmate ${inmateId}`);
+    }
+    
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        // Redirect to login page
+        window.location.href = '/';
+      }
+    }
+    
+    // Load dashboard data on page load
+    window.onload = function() {
+      loadDashboardData();
+    };
+  </script>
+</body>
+</html>
